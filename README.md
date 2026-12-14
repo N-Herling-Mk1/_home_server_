@@ -1,4 +1,8 @@
+<p align="center"><img src="site/img/hero.jpg" width="360" alt="_home_server_"></p>
+
 # _home_server_
+
+**Live site:** https://n-herling-mk1.github.io/_home_server_/
 
 Self-hosted AI + web server: an AM5 desktop platform, a used RTX A6000 48GB (lean) or dual RTX 3090, Ubuntu Server 24.04, and a custom front-panel UI with lights, gauges and a touchscreen you build yourself.
 

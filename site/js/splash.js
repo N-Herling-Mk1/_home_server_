@@ -9,6 +9,7 @@
   const [cl, ch] = sumParts(core), [fl, fh] = sumParts(fun);
   document.getElementById("k-core").textContent = `${fmt$(cl)}-${fmt$(ch)}`;
   document.getElementById("k-fun").textContent = `${fmt$(fl)}-${fmt$(fh)}`;
+  document.getElementById("k-count").textContent = PARTS.length;
 
   /* ---------- boot line ---------- */
   const boot = document.getElementById("boot");
@@ -58,9 +59,13 @@
   function restart() { clearInterval(timer); timer = setInterval(() => show(cur + 1), 3800); }
   function settle() {
     if (--pending > 0) return;
-    if (!live.length) {
-      box.querySelector(".spot-wait").innerHTML =
-        "RETAILERS BLOCKED THE PHOTOS IN THIS BROWSER<br><br>OPEN THE PARTS CATALOG FOR LINKS";
+    if (!live.length) {               // no retailer photo loaded: show the project art instead
+      const wait = box.querySelector(".spot-wait"); if (wait) wait.remove();
+      box.classList.add("fallback");
+      box.innerHTML = '<img class="on" src="img/hero.webp" alt="_home_server_">';
+      document.getElementById("spot-sec").textContent = "RETAILER PHOTOS BLOCKED IN THIS BROWSER";
+      document.getElementById("spot-name").textContent = "Open the parts catalog for every link";
+      document.getElementById("spot-price").textContent = `${PARTS.length} PARTS ›`;
     }
   }
 

@@ -9,12 +9,13 @@
   const bar = document.createElement("header");
   bar.className = "topbar";
   bar.innerHTML =
-    '<div class="brand">HOME<span>_</span>SERVER</div>' +
+    '<a class="brand" href="index.html"><img src="img/icon-64.png" alt="">HOME<span>_</span>SERVER</a>' +
     '<nav class="nav">' +
     pages.map(([href, label]) =>
       `<a href="${href}" class="${here === href ? "active" : ""}">${label}</a>`).join("") +
     "</nav>" +
-    `<div class="stamp">PRICE SNAPSHOT ${window.SNAPSHOT_DATE || ""}</div>`;
+    `<div class="stamp">PRICE SNAPSHOT ${window.SNAPSHOT_DATE || ""}</div>` +
+    '<a class="repo" href="https://github.com/N-Herling-Mk1/_home_server_" target="_blank" rel="noopener" title="Source repo on GitHub">REPO ↗</a>';
   document.body.prepend(bar);
 })();
 
