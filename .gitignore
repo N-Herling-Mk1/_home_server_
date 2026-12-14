@@ -1,0 +1,21 @@
+# logs from scripts/gpu_verify.sh
+gpu_verify_logs/
+*.log
+
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# secrets / local config
+.env
+*.key
+*.pem
+tailscale*.json
+cloudflared*.json
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>_home_server_ · dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tron.css">
+</head>
+<body>
+<script src="data/parts.js"></script>
+<script src="js/common.js"></script>
+
+<main>
+  <h1>_HOME_SERVER_</h1>
+  <p class="sub">Self-hosted AI + web server · AM5 + used RTX A6000 48GB · Ubuntu Server 24.04 · DIY front panel, lights and gauges · build window: Christmas break 2026</p>
+
+  <div class="kpis">
+    <div class="panel kpi"><div class="label">CORE BUILD (A6000 PATH)</div><div class="val" id="k-core">-</div></div>
+    <div class="panel kpi"><div class="label">PANELS + LIGHTS + WIDGETS</div><div class="val amber" id="k-fun">-</div></div>
+    <div class="panel kpi"><div class="label">ORIGINAL BUDGET</div><div class="val ares">$2,000-4,000</div></div>
+    <div class="panel kpi"><div class="label">PARTS TRACKED</div><div class="val" id="k-count">-</div></div>
+  </div>
+
+  <h2>// NAVIGATE</h2>
+  <div class="grid tiles">
+    <a class="panel tile" href="parts.html"><div class="k">PARTS CATALOG</div><div class="v">Every part with links, photos, review notes and a live total.</div></a>
+    <a class="panel tile" href="docs.html#01_gpu_options"><div class="k">GPU OPTIONS</div><div class="v">A6000 vs dual 3090 vs the rest, Dec 2026 prices.</div></a>
+    <a class="panel tile" href="docs.html#04_enclosure"><div class="k">THE BOX</div><div class="v">Case paths, airflow, TRON Ares lighting map.</div></a>
+    <a class="panel tile" href="docs.html#05_touch_panel"><div class="k">TOUCH PANEL</div><div class="v">Direct + desk panels, stats-API contract.</div></a>
+    <a class="panel tile" href="docs.html#06_lights_and_widgets"><div class="k">LIGHTS + WIDGETS</div><div class="v">LED controller, gauges, ARM switch, power math.</div></a>
+    <a class="panel tile" href="docs.html#03_used_gpu_buying_and_burnin"><div class="k">BUY + BURN-IN</div><div class="v">Used-GPU checklist + gpu_verify.sh.</div></a>
+    <a class="panel tile" href="docs.html#07_software_stack"><div class="k">SOFTWARE STACK</div><div class="v">Ubuntu, Docker, Tailscale, tunnel, IP-KVM.</div></a>
+    <a class="panel tile" href="docs.html#08_roadmap"><div class="k">ROADMAP</div><div class="v">Phased build checklist.</div></a>
+  </div>
+
+  <h2>// DECISION STATE</h2>
+  <div class="panel">
+    <table class="state">
+      <tr><th>AREA</th><th>STATE</th><th>NOTE</th></tr>
+      <tr><td>Platform</td><td><span class="tag locked">LOCKED</span></td><td>AM5, self-built (Aug 2026)</td></tr>
+      <tr><td>GPU</td><td><span class="tag open">OPEN</span></td><td>Used A6000 48GB (lean) vs dual 3090</td></tr>
+      <tr><td>Budget</td><td><span class="tag open">OPEN</span></td><td>$2-4K cap vs ~$6K A6000 reality</td></tr>
+      <tr><td>Case / look</td><td><span class="tag open">OPEN</span></td><td>Lancool 216 + DIY panels (keeps NVLink) vs HYTE Y70 Touch (one GPU)</td></tr>
+      <tr><td>Touch panel</td><td><span class="tag open">OPEN</span></td><td>8.8" bar on iGPU + ESP32-S3 7" desk console</td></tr>
+      <tr><td>Lights / widgets</td><td><span class="tag open">OPEN</span></td><td>Own RP2040 controller, 3 gauges, ARM + ACTION</td></tr>
+      <tr><td>Software</td><td><span class="tag locked">OUTLINE LOCKED</span></td><td>First-boot sequence still open</td></tr>
+    </table>
+  </div>
+</main>
+<footer>_home_server_ · static front end · open index.html locally or serve with <code>python -m http.server</code></footer>
+
+<script>
+  const core = PARTS.filter(p => p.section === "core");
+  const fun = PARTS.filter(p => ["panel", "lights", "widgets"].includes(p.section));
+  const [cl, ch] = sumParts(core), [fl, fh] = sumParts(fun);
+  document.getElementById("k-core").textContent = `${fmt$(cl)}-${fmt$(ch)}`;
+  document.getElementById("k-fun").textContent = `${fmt$(fl)}-${fmt$(fh)}`;
+  document.getElementById("k-count").textContent = PARTS.length;
+</script>
+</body>
+</html>

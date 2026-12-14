@@ -1,0 +1,25 @@
+section,part,pick,qty,price_low_usd,price_high_usd,status,notes
+core,GPU,RTX A6000 48GB used,1,4150,4400,verified,30-day returns; ask for nvidia-smi -q before paying
+core,CPU,AMD Ryzen 9 9900X,1,300,390,verified,iGPU drives the front panel
+core,Motherboard,ASUS ProArt X870E-Creator WiFi,1,505,525,verified,x8/x8 slots; Best Buy $523.99
+core,RAM,32GB 2x16 DDR5-6000,1,445,460,verified,first-party retailer only
+core,Storage,2TB NVMe Gen4,1,280,390,verified,990 Pro / SN850X / P310 class
+core,PSU,Corsair RM1000e ATX 3.1,1,140,190,verified,Corsair $139.99 sale; 1200W if dual 3090
+core,Cooler,Thermalright Peerless Assassin 120 SE,1,50,60,verified,155 mm tall
+core,Case,Lian Li Lancool 216,1,100,125,est,see docs/04_enclosure.md
+core,Case (alt),HYTE Y70 Touch Infinite,1,400,400,verified,one GPU only (vertical mount)
+core,IP-KVM,JetKVM,1,103,103,verified,BIOS-level remote recovery
+core,Power adapter,NVIDIA 030-1233-000 dual PCIe 8-pin to EPS-12V,1,25,30,verified,A6000 uses EPS-12V
+dual3090,GPU,RTX 3090 24GB used,2,1600,1670,verified,price per card
+dual3090,PSU,Corsair RM1200e ATX 3.1,1,205,235,verified,replaces the 1000W unit
+panel,Bar display,8.8in 1920x480 IPS HDMI + USB touch,1,79,79,verified,driven by iGPU HDMI
+panel,Remote panel,Waveshare ESP32-S3-Touch-LCD-7,1,37,50,verified,LVGL; Wi-Fi to stats API
+lights,Controller,Raspberry Pi Pico RP2040,1,4,5,verified,USB serial to host
+lights,LED strip,WS2812B 60/m,2,8,15,est,price per metre
+lights,Level shifter,74AHCT125,1,1.5,2,verified,3.3V to 5V data
+lights,Passives,1000uF cap + 330R resistor + 5A fuse and holder,1,10,10,est,power hygiene
+widgets,Analog meters,0-1 mA moving-coil panel meter,3,10,28,verified,price per meter (85C1 to RS PRO)
+widgets,Switch,SparkFun COM-11310 toggle + missile cover,1,4.75,7.25,verified,ARM
+widgets,Button,momentary panel button,1,4,8,est,ACTION
+widgets,Encoder,Adafruit #377 rotary encoder,1,4.5,4.5,verified,page select
+widgets,Acrylic,3mm clear acrylic laser-cut panel,1,20,40,est,edge-lit
