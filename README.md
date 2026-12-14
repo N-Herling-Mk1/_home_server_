@@ -41,7 +41,8 @@ _home_server_/
 
 - **Open locally:** double-click `site/index.html` (works from disk), or `python -m http.server -d site 8000` → http://localhost:8000
 - **After editing a doc:** `python site/build_docs.py`
-- **GitHub Pages (optional):** `.github/workflows/pages.yml` publishes `site/` on every push to `main`. Enable it once: repo Settings → Pages → Source: **GitHub Actions**. Leave it disabled to keep the site local-only.
+- **GitHub Pages (branch deploy, current setup):** the root `index.html` redirects to `site/index.html`, and `.nojekyll` stops Jekyll from rendering this README instead.
+- **GitHub Pages (Actions, alternative):** `.github/workflows/pages.yml` publishes `site/` on every push to `main`. Enable it once: repo Settings → Pages → Source: **GitHub Actions**. Leave it disabled to keep the site local-only.
 - Part photos are hotlinked from maker/retailer pages; if a site blocks hotlinking the card shows a NO PHOTO tile with the links intact.
 
 ## Decision state

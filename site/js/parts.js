@@ -36,7 +36,7 @@
     const sec = SECTIONS.find(s => s.id === p.section);
     const price = p.low === p.high ? fmt$(p.low) : `${fmt$(p.low)}-${fmt$(p.high)}`;
     const on = selected.has(p.id);
-    return `<article class="panel card ${on ? "" : "out"}" data-id="${p.id}">
+    return `<article class="panel card ${on ? "" : "out"}" id="p-${p.id}" data-id="${p.id}">
       ${media(p)}
       <div class="body">
         <div class="sec">${esc(sec ? sec.label : p.section)}</div>
@@ -77,6 +77,13 @@
       `<div class="panel">No parts match.</div>`;
     totals();
   }
+  function jumpToHash() {                 // parts.html#p-<id> from the dashboard mosaic
+    const el = location.hash && document.getElementById(location.hash.slice(1));
+    if (!el) return;
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 2200);
+  }
+  window.addEventListener("hashchange", jumpToHash);
   document.getElementById("cards").addEventListener("change", e => {
     const id = e.target.dataset.tick; if (!id) return;
     e.target.checked ? selected.add(id) : selected.delete(id);
@@ -86,4 +93,5 @@
   });
 
   render();
+  setTimeout(jumpToHash, 60);
 })();

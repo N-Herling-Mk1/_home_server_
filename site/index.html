@@ -7,25 +7,57 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/tron.css">
+<link rel="stylesheet" href="css/splash.css">
 </head>
 <body>
 <script src="data/parts.js"></script>
 <script src="js/common.js"></script>
 
 <main>
-  <h1>_HOME_SERVER_</h1>
-  <p class="sub">Self-hosted AI + web server · AM5 + used RTX A6000 48GB · Ubuntu Server 24.04 · DIY front panel, lights and gauges · build window: Christmas break 2026</p>
+  <!-- ============================================================ HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="boot" id="boot">&gt; init home_server :: price snapshot loaded</div>
+      <h1 class="mega">_HOME<span>_</span>SERVER_</h1>
+      <p class="tag-line">Self-hosted AI + web server. Used RTX A6000 48GB on AM5, Ubuntu Server 24.04,
+        and a front panel, lights and analog gauges you build yourself.</p>
+      <div class="status-row">
+        <span class="pill amber">STATUS: PLANNING</span>
+        <span class="pill">BUILD: CHRISTMAS BREAK 2026</span>
+        <span class="pill">GPU: <b>A6000</b> vs 2×3090</span>
+      </div>
+      <div class="cta">
+        <a class="btn" href="parts.html">PARTS CATALOG ›</a>
+        <a class="btn ghost" href="docs.html">READ THE DOCS ›</a>
+      </div>
+      <div class="kpis mini">
+        <div class="panel kpi"><div class="label">CORE BUILD</div><div class="val" id="k-core">-</div></div>
+        <div class="panel kpi"><div class="label">PANELS + LIGHTS + WIDGETS</div><div class="val amber" id="k-fun">-</div></div>
+        <div class="panel kpi"><div class="label">ORIGINAL BUDGET</div><div class="val ares">$2-4K</div></div>
+      </div>
+    </div>
 
-  <div class="kpis">
-    <div class="panel kpi"><div class="label">CORE BUILD (A6000 PATH)</div><div class="val" id="k-core">-</div></div>
-    <div class="panel kpi"><div class="label">PANELS + LIGHTS + WIDGETS</div><div class="val amber" id="k-fun">-</div></div>
-    <div class="panel kpi"><div class="label">ORIGINAL BUDGET</div><div class="val ares">$2,000-4,000</div></div>
-    <div class="panel kpi"><div class="label">PARTS TRACKED</div><div class="val" id="k-count">-</div></div>
-  </div>
+    <div class="hero-right">
+      <a class="spot panel" id="spot" href="parts.html">
+        <div class="spot-img" id="spot-img"><div class="spot-wait">LOADING PART PHOTOS…</div></div>
+        <div class="scan"></div>
+        <div class="spot-cap">
+          <div class="spot-sec" id="spot-sec">-</div>
+          <div class="spot-name" id="spot-name">-</div>
+          <div class="spot-price" id="spot-price">-</div>
+        </div>
+      </a>
+      <div class="dots" id="dots"></div>
+    </div>
+  </section>
 
+  <!-- ============================================================ MOSAIC -->
+  <h2>// THE BUILD <span class="h2sub" id="mosaic-count"></span></h2>
+  <div class="mosaic" id="mosaic"></div>
+
+  <!-- ============================================================ NAV -->
   <h2>// NAVIGATE</h2>
   <div class="grid tiles">
-    <a class="panel tile" href="parts.html"><div class="k">PARTS CATALOG</div><div class="v">Every part with links, photos, review notes and a live total.</div></a>
     <a class="panel tile" href="docs.html#01_gpu_options"><div class="k">GPU OPTIONS</div><div class="v">A6000 vs dual 3090 vs the rest, Dec 2026 prices.</div></a>
     <a class="panel tile" href="docs.html#04_enclosure"><div class="k">THE BOX</div><div class="v">Case paths, airflow, TRON Ares lighting map.</div></a>
     <a class="panel tile" href="docs.html#05_touch_panel"><div class="k">TOUCH PANEL</div><div class="v">Direct + desk panels, stats-API contract.</div></a>
@@ -33,8 +65,10 @@
     <a class="panel tile" href="docs.html#03_used_gpu_buying_and_burnin"><div class="k">BUY + BURN-IN</div><div class="v">Used-GPU checklist + gpu_verify.sh.</div></a>
     <a class="panel tile" href="docs.html#07_software_stack"><div class="k">SOFTWARE STACK</div><div class="v">Ubuntu, Docker, Tailscale, tunnel, IP-KVM.</div></a>
     <a class="panel tile" href="docs.html#08_roadmap"><div class="k">ROADMAP</div><div class="v">Phased build checklist.</div></a>
+    <a class="panel tile" href="docs.html#00_decision_log"><div class="k">DECISION LOG</div><div class="v">Jul → Dec 2026, dated.</div></a>
   </div>
 
+  <!-- ============================================================ STATE -->
   <h2>// DECISION STATE</h2>
   <div class="panel">
     <table class="state">
@@ -49,15 +83,8 @@
     </table>
   </div>
 </main>
-<footer>_home_server_ · static front end · open index.html locally or serve with <code>python -m http.server</code></footer>
+<footer>_home_server_ · photos hotlinked from the maker/retailer pages linked in the catalog</footer>
 
-<script>
-  const core = PARTS.filter(p => p.section === "core");
-  const fun = PARTS.filter(p => ["panel", "lights", "widgets"].includes(p.section));
-  const [cl, ch] = sumParts(core), [fl, fh] = sumParts(fun);
-  document.getElementById("k-core").textContent = `${fmt$(cl)}-${fmt$(ch)}`;
-  document.getElementById("k-fun").textContent = `${fmt$(fl)}-${fmt$(fh)}`;
-  document.getElementById("k-count").textContent = PARTS.length;
-</script>
+<script src="js/splash.js"></script>
 </body>
 </html>
